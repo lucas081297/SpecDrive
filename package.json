@@ -1,0 +1,151 @@
+{
+  "name": "specdrive",
+  "displayName": "SpecDrive",
+  "description": "Native VS Code extension for visually managing SpecKit and OpenSpec artifacts.",
+  "version": "0.0.1",
+  "publisher": "specdrive",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:specdrive.views.specExplorer",
+    "onCommand:specdrive.refresh",
+    "onCommand:specdrive.openArtifact",
+    "onCommand:specdrive.runWorkflowCommand",
+    "onCommand:specdrive.configureCommands"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "specdrive",
+          "title": "SpecDrive",
+          "icon": "resources/specdrive.svg"
+        }
+      ]
+    },
+    "views": {
+      "specdrive": [
+        {
+          "id": "specdrive.views.specExplorer",
+          "name": "Specifications",
+          "contextualTitle": "SpecDrive"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "specdrive.refresh",
+        "title": "SpecDrive: Refresh"
+      },
+      {
+        "command": "specdrive.openArtifact",
+        "title": "SpecDrive: Open Artifact"
+      },
+      {
+        "command": "specdrive.runWorkflowCommand",
+        "title": "SpecDrive: Run Workflow Command"
+      },
+      {
+        "command": "specdrive.configureCommands",
+        "title": "SpecDrive: Configure Commands"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "specdrive.refresh",
+          "when": "view == specdrive.views.specExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "specdrive.openArtifact",
+          "when": "view == specdrive.views.specExplorer && viewItem == specdrive.artifact",
+          "group": "inline"
+        },
+        {
+          "command": "specdrive.runWorkflowCommand",
+          "when": "view == specdrive.views.specExplorer && viewItem =~ /specdrive.command/",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SpecDrive",
+      "properties": {
+        "specdrive.detection.enabledFormats": {
+          "type": "array",
+          "default": [
+            "speckit",
+            "openspec"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "speckit",
+              "openspec"
+            ]
+          },
+          "description": "Spec-driven project formats to detect."
+        },
+        "specdrive.detection.includePatterns": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Additional workspace-relative paths to inspect."
+        },
+        "specdrive.detection.excludePatterns": {
+          "type": "array",
+          "default": [
+            "node_modules",
+            "dist",
+            "build",
+            ".git"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Workspace-relative paths ignored during detection."
+        },
+        "specdrive.commands.speckit": {
+          "type": "object",
+          "default": {},
+          "description": "Overrides for SpecKit workflow command templates."
+        },
+        "specdrive.commands.openspec": {
+          "type": "object",
+          "default": {},
+          "description": "Overrides for OpenSpec workflow command templates."
+        },
+        "specdrive.commands.confirmConcurrentRuns": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask before starting a second command for the same feature."
+        },
+        "specdrive.refresh.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Refresh the tree when recognized artifact files change."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test dist/test/unit/*.test.js",
+    "test:unit": "npm run compile && node --test dist/test/unit/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.0"
+  }
+}
