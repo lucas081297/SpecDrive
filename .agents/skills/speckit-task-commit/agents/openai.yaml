@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpecKit Task Commit"
+  short_description: "Verify tasks and update README"
+  default_prompt: "Use $speckit-task-commit to verify whether a SpecKit task completed, update README.md if needed, and commit related changes."
