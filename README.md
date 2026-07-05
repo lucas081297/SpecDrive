@@ -81,28 +81,30 @@ Quickstart coverage:
 ## Recent Repository Update
 
 <!-- codex-readme-update:start -->
-- Last commit: `e2ce8f9`
-- Date: 2026-07-04
-- Summary: fix(kiro): align tree and sync feedback
+- Last commit: `ffa79cb`
+- Date: 2026-07-05
+- Summary: fix(kiro): sync only to SpecKit targets
 
 Changed files:
 
-- `src/commands/verifySyncCommand.ts`
-- `src/detection/kiroDetector.ts`
+- `README.md`
+- `specs/002-kiro-artifact-sync/contracts/sync-command-contract.md`
+- `specs/002-kiro-artifact-sync/data-model.md`
+- `specs/002-kiro-artifact-sync/plan.md`
+- `specs/002-kiro-artifact-sync/quickstart.md`
+- `specs/002-kiro-artifact-sync/research.md`
+- `specs/002-kiro-artifact-sync/spec.md`
+- `specs/002-kiro-artifact-sync/tasks.md`
+- `src/detection/projectDetector.ts`
+- `src/model/artifact.ts`
+- `src/model/sync.ts`
 - `src/sync/artifactMapper.ts`
-- `src/tree/specTreeDataProvider.ts`
 - `src/tree/treeItems.ts`
-- `test/fixtures/kiro-basic/.kiro/specs/add-login/requirements.md`
-- `test/fixtures/kiro-basic/.kiro/specs/add-login/spec.md`
-- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/requirements.md`
-- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/spec.md`
-- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/requirements.md`
-- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/spec.md`
-- `test/fixtures/kiro-synced/.kiro/specs/add-login/requirements.md`
-- `test/fixtures/kiro-synced/.kiro/specs/add-login/spec.md`
+- `src/watchers/artifactWatcher.ts`
+- `test/fixtures/kiro-out-of-sync/opencode/features/add-login/spec.md`
+- `test/fixtures/kiro-synced/opencode/features/add-login/spec.md`
 - `test/integration/kiroTreeActions.test.ts`
-- `test/integration/treeView.test.ts`
-- `test/unit/artifactComparer.test.ts`
 - `test/unit/artifactMapper.test.ts`
-- `test/unit/kiroSyncService.test.ts`
+- `test/unit/kiroDetector.test.ts`
+- `test/unit/projectDetector.test.ts`
 <!-- codex-readme-update:end -->
