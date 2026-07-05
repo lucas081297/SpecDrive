@@ -79,12 +79,63 @@ Quickstart coverage:
 ## Recent Repository Update
 
 <!-- codex-readme-update:start -->
-- Last commit: `0cf038e`
+- Last commit: `17fb96e`
 - Date: 2026-07-04
-- Summary: chore: add SpecKit task commit skill
+- Summary: feat(kiro): add artifact synchronization
 
 Changed files:
 
-- `.agents/skills/speckit-task-commit/SKILL.md`
-- `.agents/skills/speckit-task-commit/agents/openai.yaml`
+- `.specify/feature.json`
+- `README.md`
+- `package.json`
+- `specs/002-kiro-artifact-sync/checklists/requirements.md`
+- `specs/002-kiro-artifact-sync/contracts/detection-contract.md`
+- `specs/002-kiro-artifact-sync/contracts/sync-command-contract.md`
+- `specs/002-kiro-artifact-sync/contracts/tree-action-contract.md`
+- `specs/002-kiro-artifact-sync/data-model.md`
+- `specs/002-kiro-artifact-sync/plan.md`
+- `specs/002-kiro-artifact-sync/quickstart.md`
+- `specs/002-kiro-artifact-sync/research.md`
+- `specs/002-kiro-artifact-sync/spec.md`
+- `specs/002-kiro-artifact-sync/tasks.md`
+- `src/commands/commandRegistry.ts`
+- `src/commands/syncArtifactsCommand.ts`
+- `src/commands/verifySyncCommand.ts`
+- `src/config/extensionConfig.ts`
+- `src/detection/kiroDetector.ts`
+- `src/detection/projectDetector.ts`
+- `src/extension.ts`
+- `src/model/artifact.ts`
+- `src/model/feature.ts`
+- `src/model/project.ts`
+- `src/model/sync.ts`
+- `src/model/workflowCommand.ts`
+- `src/sync/artifactComparer.ts`
+- `src/sync/artifactMapper.ts`
+- `src/sync/kiroSyncService.ts`
+- `src/tree/specTreeDataProvider.ts`
+- `src/tree/treeItems.ts`
+- `src/watchers/artifactWatcher.ts`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/design.md`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/tasks.md`
+- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-out-of-sync/opencode/features/add-login/spec.md`
+- `test/fixtures/kiro-out-of-sync/specs/add-login/spec.md`
+- `test/fixtures/kiro-synced/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-synced/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-synced/opencode/features/add-login/spec.md`
+- `test/fixtures/kiro-synced/specs/add-login/spec.md`
+- `test/integration/kiroSyncCommands.test.ts`
+- `test/integration/kiroTreeActions.test.ts`
+- `test/integration/treeView.test.ts`
+- `test/unit/artifactComparer.test.ts`
+- `test/unit/artifactMapper.test.ts`
+- `test/unit/kiroDetector.test.ts`
+- `test/unit/kiroSyncService.test.ts`
+- `test/unit/syncActionState.test.ts`
 <!-- codex-readme-update:end -->

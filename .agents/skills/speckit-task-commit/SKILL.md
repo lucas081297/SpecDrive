@@ -19,7 +19,10 @@ Use this workflow after a SpecKit/SDD task appears to be finished. This skill ma
    - `unknown`: the task cannot be verified with available evidence.
 6. If state is `completed`, update `README.md` only when task behavior, setup, commands, validation, or user workflow changed.
 7. If state is `completed`, stage only the already-existing task-related files plus `README.md` if it was updated, then commit.
-8. If state is `not completed` or `unknown`, do not commit; report what is missing or what evidence is needed.
+8. After the commit, check `git status --short` because the repository post-commit hook may update `README.md`.
+9. If the only remaining change is the post-commit `README.md` update, stage and commit it immediately with `docs: update recent repository summary`.
+10. If other files remain changed after the commit, do not include them in the README follow-up commit unless they were already verified as task-related.
+11. If state is `not completed` or `unknown`, do not commit; report what is missing or what evidence is needed.
 
 ## File Modification Rules
 
@@ -40,6 +43,7 @@ Use this workflow after a SpecKit/SDD task appears to be finished. This skill ma
 
 - Commit only when the task is verified as `completed`.
 - Use one commit per verified task unless the user explicitly requests batching.
+- If the repo hook changes only `README.md` after that commit, create a second commit for the README hook update without asking again.
 - Use Conventional Commits in English: `<type>(optional-scope): <summary>`.
 - Prefer `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, or `build` according to the existing diff.
 - Keep commit messages ASCII-only.
