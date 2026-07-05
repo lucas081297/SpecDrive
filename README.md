@@ -79,11 +79,11 @@ Quickstart coverage:
 ## Recent Repository Update
 
 <!-- codex-readme-update:start -->
-- Last commit: `b3240ea`
+- Last commit: `cfa3639`
 - Date: 2026-07-04
-- Summary: docs: update recent repository summary
+- Summary: fix: prevent recursive README hook updates
 
 Changed files:
 
-- `README.md`
+- `.codex/hooks/update_readme_after_commit.js`
 <!-- codex-readme-update:end -->
