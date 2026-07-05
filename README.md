@@ -79,12 +79,11 @@ Quickstart coverage:
 ## Recent Repository Update
 
 <!-- codex-readme-update:start -->
-- Last commit: `ef52d66`
+- Last commit: `b3240ea`
 - Date: 2026-07-04
-- Summary: docs: update task commit README handling
+- Summary: docs: update recent repository summary
 
 Changed files:
 
-- `.agents/skills/speckit-task-commit/SKILL.md`
 - `README.md`
 <!-- codex-readme-update:end -->
