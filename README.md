@@ -79,11 +79,28 @@ Quickstart coverage:
 ## Recent Repository Update
 
 <!-- codex-readme-update:start -->
-- Last commit: `cfa3639`
+- Last commit: `e2ce8f9`
 - Date: 2026-07-04
-- Summary: fix: prevent recursive README hook updates
+- Summary: fix(kiro): align tree and sync feedback
 
 Changed files:
 
-- `.codex/hooks/update_readme_after_commit.js`
+- `src/commands/verifySyncCommand.ts`
+- `src/detection/kiroDetector.ts`
+- `src/sync/artifactMapper.ts`
+- `src/tree/specTreeDataProvider.ts`
+- `src/tree/treeItems.ts`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-basic/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-missing-targets/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-out-of-sync/.kiro/specs/add-login/spec.md`
+- `test/fixtures/kiro-synced/.kiro/specs/add-login/requirements.md`
+- `test/fixtures/kiro-synced/.kiro/specs/add-login/spec.md`
+- `test/integration/kiroTreeActions.test.ts`
+- `test/integration/treeView.test.ts`
+- `test/unit/artifactComparer.test.ts`
+- `test/unit/artifactMapper.test.ts`
+- `test/unit/kiroSyncService.test.ts`
 <!-- codex-readme-update:end -->
