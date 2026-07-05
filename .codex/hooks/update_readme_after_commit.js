@@ -63,6 +63,12 @@ function readChangedFiles() {
     .filter(Boolean);
 }
 
+function shouldSkipReadmeUpdate(commit) {
+  const isReadmeSummaryCommit = commit.subject === "docs: update recent repository summary";
+  const changedOnlyReadme = commit.files.length === 1 && commit.files[0] === "README.md";
+  return isReadmeSummaryCommit || changedOnlyReadme;
+}
+
 function renderRecentUpdate(commit) {
   const changedFiles = commit.files.length
     ? commit.files.map((file) => `- \`${file}\``).join("\n")
@@ -104,6 +110,10 @@ try {
     files: readChangedFiles(),
   };
 } catch {
+  process.exit(0);
+}
+
+if (shouldSkipReadmeUpdate(commit)) {
   process.exit(0);
 }
 
