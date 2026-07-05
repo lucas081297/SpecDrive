@@ -18,9 +18,14 @@ const defaultOpenSpec: WorkflowCommand[] = [
   { id: "openspec.check", label: "Check Change", format: "openspec", scope: "feature", commandLine: "openspec check", requiresFeature: true }
 ];
 
+const defaultKiro: WorkflowCommand[] = [
+  { id: "kiro.verifySync", label: "Verificar sincronizacao", format: "kiro", scope: "feature", commandLine: "specdrive.internal.verifySync", requiresFeature: true },
+  { id: "kiro.syncArtifacts", label: "Sincronizar", format: "kiro", scope: "feature", commandLine: "specdrive.internal.syncArtifacts", requiresFeature: true }
+];
+
 export function getDefaultCommands(format: ProjectFormat, config?: ExtensionConfig): WorkflowCommand[] {
-  const commands = format === "speckit" ? defaultSpeckit : format === "openspec" ? defaultOpenSpec : [];
-  const overrides = format === "speckit" ? config?.speckitCommands : config?.openspecCommands;
+  const commands = format === "speckit" ? defaultSpeckit : format === "openspec" ? defaultOpenSpec : format === "kiro" ? defaultKiro : [];
+  const overrides = format === "speckit" ? config?.speckitCommands : format === "openspec" ? config?.openspecCommands : config?.kiroCommands;
 
   return commands.map((command) => ({
     ...command,

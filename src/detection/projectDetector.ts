@@ -3,6 +3,7 @@ import type { ExtensionConfig } from "../config/extensionConfig";
 import type { SpecProject, WorkspaceState } from "../model/project";
 import { detectSpeckitProject } from "./speckitDetector";
 import { detectOpenSpecProject } from "./openspecDetector";
+import { detectKiroProject } from "./kiroDetector";
 
 export async function detectProjects(folders: readonly WorkspaceFolder[] | undefined, config: ExtensionConfig): Promise<WorkspaceState> {
   const workspaceFolders = folders || [];
@@ -12,7 +13,8 @@ export async function detectProjects(folders: readonly WorkspaceFolder[] | undef
     const rootPath = folder.uri.fsPath;
     const detected = await Promise.all([
       detectSpeckitProject(rootPath, config),
-      detectOpenSpecProject(rootPath, config)
+      detectOpenSpecProject(rootPath, config),
+      detectKiroProject(rootPath, config)
     ]);
     const present = detected.filter((project): project is SpecProject => Boolean(project));
 

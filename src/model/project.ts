@@ -1,7 +1,7 @@
 import type { Feature } from "./feature";
 import type { WorkflowCommand } from "./workflowCommand";
 
-export type ProjectFormat = "speckit" | "openspec" | "unknown";
+export type ProjectFormat = "speckit" | "openspec" | "kiro" | "unknown";
 
 export interface SpecProject {
   rootPath: string;

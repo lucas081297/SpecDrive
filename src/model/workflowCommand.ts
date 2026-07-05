@@ -1,4 +1,4 @@
-export type WorkflowFormat = "speckit" | "openspec" | "any";
+export type WorkflowFormat = "speckit" | "openspec" | "kiro" | "any";
 export type WorkflowScope = "workspace" | "project" | "feature" | "artifact";
 export type WorkflowRunState = "idle" | "running" | "succeeded" | "failed" | "canceled" | "unavailable";
 

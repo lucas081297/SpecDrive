@@ -7,6 +7,8 @@ export type ArtifactKind =
   | "research"
   | "data-model"
   | "quickstart"
+  | "kiro-source"
+  | "sync-target"
   | "other";
 
 export interface ArtifactCompletion {
@@ -21,6 +23,8 @@ export interface Artifact {
   label: string;
   path: string;
   exists: boolean;
+  origin?: "speckit" | "openspec" | "kiro" | "opencode";
+  targetConvention?: "speckit" | "opencode";
   completion?: ArtifactCompletion;
   lastChanged?: number;
 }
