@@ -6,7 +6,7 @@
 
 ## Summary
 
-Extend SpecDrive so Kiro-generated specs and artifacts are detected as a first-class source, surfaced in the existing VS Code tree, checked for synchronization against SpecKit and OpenCode destinations, and synchronized on explicit user action. The implementation will add a Kiro detector/provider, synchronization state models, explicit verify/sync commands, tree action states, and local filesystem copy/compare behavior while preserving the existing local-first VS Code extension architecture.
+Extend SpecDrive so Kiro-generated specs and artifacts are detected as a first-class source, surfaced in the existing VS Code tree, checked for synchronization against SpecKit destinations, and synchronized on explicit user action. The implementation will add a Kiro detector/provider, synchronization state models, explicit verify/sync commands, tree action states, and local filesystem copy/compare behavior while preserving the existing local-first VS Code extension architecture.
 
 ## Technical Context
 
@@ -26,7 +26,7 @@ Extend SpecDrive so Kiro-generated specs and artifacts are detected as a first-c
 
 **Constraints**: Must not modify Kiro source artifacts; "Sincronizar" must be hidden until verification runs; synchronization must be explicit; paths with spaces and non-English characters must work; overlapping sync operations for the same Kiro artifact set must be prevented
 
-**Scale/Scope**: Multiple workspace folders, multiple Kiro artifact sets per workspace, synchronization to local SpecKit and OpenCode folder conventions only
+**Scale/Scope**: Multiple workspace folders, multiple Kiro artifact sets per workspace, synchronization to local SpecKit folder conventions only
 
 ## Constitution Check
 
@@ -120,7 +120,7 @@ Key decisions:
 - Treat Kiro as a third detected project format and artifact source.
 - Store verification results in extension runtime state and recompute on explicit verification.
 - Compare normalized spec content first, then report missing or differing destination artifacts.
-- Synchronize by copying source artifacts into deterministic SpecKit and OpenCode target paths without modifying Kiro sources.
+- Synchronize by copying source artifacts into deterministic SpecKit target paths without modifying Kiro sources.
 - Represent sync controls as command/action tree nodes because the current UI is a native VS Code tree.
 
 ## Phase 1: Design Summary

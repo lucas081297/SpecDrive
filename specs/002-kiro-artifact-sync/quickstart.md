@@ -24,7 +24,7 @@
 
 ## Validation Scenario 3: Synchronized State
 
-1. Use a fixture where the Kiro source spec and target SpecKit/OpenCode specs have equivalent content.
+1. Use a fixture where the Kiro source spec and target SpecKit spec have equivalent content.
 2. Run `Verificar sincronizacao` for the Kiro artifact set.
 
 **Expected outcome**: The sync action appears disabled with the label `Sincronizado`.
@@ -41,7 +41,7 @@
 1. Start from an out-of-sync Kiro fixture.
 2. Run `Verificar sincronizacao`.
 3. Run `Sincronizar`.
-4. Verify the target SpecKit and OpenCode folders.
+4. Verify the target SpecKit folder.
 
 **Expected outcome**: Kiro artifacts are copied into the expected target folder conventions, the Kiro source files are unchanged, and a subsequent verification reports synchronized.
 

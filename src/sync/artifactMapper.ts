@@ -42,17 +42,6 @@ export async function mapKiroTargets(workspaceRoot: string, sourceRoot: string):
         sourcePath: artifact.sourcePath,
         targetPath: path.join(workspaceRoot, "specs", slug, targetArtifactName(artifact.name))
       }))
-    },
-    {
-      targetConvention: "opencode",
-      sourceRoot,
-      targetRoot: path.join(workspaceRoot, "opencode", "features", slug),
-      sourceSpec,
-      targetSpec: path.join(workspaceRoot, "opencode", "features", slug, "spec.md"),
-      artifactMappings: sourceArtifacts.map((artifact) => ({
-        sourcePath: artifact.sourcePath,
-        targetPath: path.join(workspaceRoot, "opencode", "features", slug, targetArtifactName(artifact.name))
-      }))
     }
   ];
 }

@@ -14,7 +14,8 @@ No Angular, React, Vue, Svelte, custom webview application runtime, or frontend 
 - Runs configured SpecKit/OpenSpec workflow commands from feature context.
 - Captures workflow stdout/stderr and reports command success or failure in the SpecDrive output channel.
 - Shows Kiro synchronization actions only after explicit verification.
-- Copies verified out-of-sync Kiro artifacts into SpecKit and OpenCode folder conventions without modifying Kiro source files.
+- Copies verified out-of-sync Kiro artifacts into the SpecKit folder convention without modifying Kiro source files.
+- Keeps Kiro and SpecKit sections visible when a synchronized workspace contains both source and target artifacts.
 
 ## Extension Commands
 
@@ -49,8 +50,9 @@ Kiro artifact sets appear in the SpecDrive tree when `.kiro/specs/<feature>/` or
 
 After verification:
 
-- `Sincronizado` appears disabled when Kiro, SpecKit, and OpenCode specs match.
+- `Sincronizado` appears disabled when Kiro and SpecKit specs match.
 - `Sincronizar` appears enabled when target specs are missing or different.
+- Synchronization actions render as full-row items below the Kiro specs.
 - During synchronization, the sync action is disabled and shows running feedback.
 
 ## Tests
@@ -66,7 +68,7 @@ The implementation follows the scenarios in `specs/001-visual-spec-manager/quick
 Current validation results:
 
 - `npm run compile`: pass
-- `npm run test:unit`: pass, 28 tests
+- `npm run test:unit`: pass, 29 tests
 - `node --test dist/test/integration/*.test.js`: pass, 8 tests
 
 Quickstart coverage:

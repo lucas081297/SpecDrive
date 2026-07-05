@@ -11,6 +11,8 @@ test("tree provider exposes Kiro synchronization actions below specs", async () 
   assert.match(providerSource, /VerifySyncTreeItem/);
   assert.match(providerSource, /artifact\.path\.toLowerCase\(\)\.endsWith\("\.md"\)/);
   assert.match(itemSource, /SyncActionTreeItem/);
+  assert.match(itemSource, /\$\{state\.label\} \$\{feature\.name\}/);
+  assert.match(itemSource, /Verificar sincronizacao \$\{feature\.name\}/);
   assert.match(itemSource, /charts\.blue/);
   assert.match(itemSource, /charts\.green/);
   assert.match(itemSource, /charts\.orange/);

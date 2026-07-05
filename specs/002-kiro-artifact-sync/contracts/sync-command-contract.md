@@ -14,7 +14,7 @@ Define user-triggered commands for verifying and synchronizing Kiro artifact set
 
 - Selected Kiro artifact set.
 - Current workspace filesystem state.
-- Target mapping for SpecKit and OpenCode conventions.
+- Target mapping for the SpecKit convention.
 
 **Expected Result**
 
@@ -40,12 +40,12 @@ Define user-triggered commands for verifying and synchronizing Kiro artifact set
 
 - Selected Kiro artifact set.
 - Completed synchronization check indicating the set is not synchronized.
-- Target mapping for SpecKit and OpenCode conventions.
+- Target mapping for the SpecKit convention.
 
 **Expected Result**
 
 - Missing target folders are created as needed.
-- Kiro source artifacts are copied to SpecKit and OpenCode destination conventions.
+- Kiro source artifacts are copied to the SpecKit destination convention.
 - The sync action is disabled while the operation runs.
 - A rotating arrow animation is visible while the operation runs.
 - After success, the tree refreshes and the artifact set can be verified as synchronized.

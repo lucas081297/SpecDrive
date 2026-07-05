@@ -20,7 +20,8 @@ test("detects Kiro artifact sets", async () => {
 
   assert.equal(project?.format, "kiro");
   assert.ok(project?.features.some((feature) => feature.id === "add-login"));
-  assert.equal(project?.features[0].sync?.targetMappings.length, 2);
+  assert.equal(project?.features[0].sync?.targetMappings.length, 1);
+  assert.equal(project?.features[0].sync?.targetMappings[0].targetConvention, "speckit");
 });
 
 test("does not detect Kiro when format is disabled", async () => {

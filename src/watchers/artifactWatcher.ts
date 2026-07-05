@@ -15,7 +15,6 @@ export class ArtifactWatcher implements vscode.Disposable {
       "**/openspec/**/*.md",
       "**/.kiro/**/*.md",
       "**/kiro/**/*.md",
-      "**/opencode/**/*.md",
       "**/.specify/feature.json"
     ];
     for (const pattern of patterns) {

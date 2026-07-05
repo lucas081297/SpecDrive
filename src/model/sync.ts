@@ -1,4 +1,4 @@
-export type SyncTargetConvention = "speckit" | "opencode";
+export type SyncTargetConvention = "speckit";
 export type SyncCheckState = "unknown" | "synchronized" | "out-of-sync" | "missing-target" | "conflict" | "failed";
 export type SyncProgressState = "idle" | "verifying" | "synchronizing" | "succeeded" | "failed";
 export type SyncVisibility = "hidden" | "visible";

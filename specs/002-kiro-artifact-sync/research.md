@@ -36,9 +36,9 @@
 - Compare file modification times: rejected because timestamps do not prove equivalent spec content.
 - Compare all generated artifacts before marking synchronized: rejected for v1 because the requirement specifically calls out matching specs, while artifacts beyond specs are copied as part of synchronization.
 
-## Decision: Synchronize by copying Kiro artifact sets to deterministic SpecKit and OpenCode destinations
+## Decision: Synchronize by copying Kiro artifact sets to deterministic SpecKit destinations
 
-**Rationale**: The sync action is described as cloning artifacts into folders that follow SpecKit and OpenCode conventions. Deterministic mapping allows tests to verify expected target folders and lets users find the resulting artifacts consistently.
+**Rationale**: The sync action is described as cloning artifacts into folders that follow SpecKit conventions. Deterministic mapping allows tests to verify expected target folders and lets users find the resulting artifacts consistently.
 
 **Alternatives considered**:
 

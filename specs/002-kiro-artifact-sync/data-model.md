@@ -12,7 +12,7 @@ Represents the detected source convention for a spec-driven project.
 
 **Validation Rules**
 
-- Kiro must remain distinguishable from SpecKit and OpenCode/OpenSpec formats.
+- Kiro must remain distinguishable from SpecKit and OpenSpec formats.
 - Ambiguous detections must be surfaced instead of silently selecting a sync workflow.
 
 ## Kiro Artifact Set
@@ -25,7 +25,7 @@ Represents one Kiro-generated unit of spec-driven work.
 - `name`: Human-readable feature name.
 - `sourceRoot`: Root path for the Kiro artifact set.
 - `sourceArtifacts`: Kiro-generated specs and related artifacts.
-- `targetMappings`: Expected SpecKit and OpenCode destination paths.
+- `targetMappings`: Expected SpecKit destination paths.
 - `syncCheck`: Latest explicit synchronization check, if any.
 - `syncRunState`: Current synchronization run state.
 
@@ -41,7 +41,7 @@ Represents the copied artifact set in a target convention.
 
 **Fields**
 
-- `targetConvention`: `speckit` or `opencode`.
+- `targetConvention`: `speckit`.
 - `targetRoot`: Destination folder path.
 - `targetArtifacts`: Expected destination artifact paths.
 - `exists`: Whether the target folder or required files currently exist.

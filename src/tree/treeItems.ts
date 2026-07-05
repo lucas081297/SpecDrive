@@ -64,10 +64,9 @@ export class SyncActionTreeItem extends vscode.TreeItem {
 
   constructor(public readonly feature: Feature) {
     const state = feature.sync?.actionState || deriveSyncActionState(feature.sync?.check);
-    super(state.label, vscode.TreeItemCollapsibleState.None);
+    super(`${state.label} ${feature.name}`, vscode.TreeItemCollapsibleState.None);
     this.state = state;
     this.contextValue = state.enabled ? "specdrive.kiro.sync" : "specdrive.kiro.sync.disabled";
-    this.description = feature.name;
     this.tooltip = state.message || `${state.label}: ${feature.name}`;
     this.iconPath = syncIconForState(state);
     if (state.enabled) {
@@ -82,9 +81,8 @@ export class SyncActionTreeItem extends vscode.TreeItem {
 
 export class VerifySyncTreeItem extends vscode.TreeItem {
   constructor(public readonly feature: Feature) {
-    super("Verificar sincronizacao", vscode.TreeItemCollapsibleState.None);
+    super(`Verificar sincronizacao ${feature.name}`, vscode.TreeItemCollapsibleState.None);
     this.contextValue = "specdrive.kiro.verify";
-    this.description = feature.name;
     this.tooltip = `Verificar sincronizacao dos artefatos Kiro: ${feature.name}`;
     this.iconPath = new vscode.ThemeIcon("refresh", new vscode.ThemeColor("charts.blue"));
     this.command = {

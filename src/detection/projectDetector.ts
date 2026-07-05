@@ -18,10 +18,9 @@ export async function detectProjects(folders: readonly WorkspaceFolder[] | undef
     ]);
     const present = detected.filter((project): project is SpecProject => Boolean(project));
 
-    if (present.length > 1) {
+    if (isAmbiguousFormatCombination(present)) {
       present.forEach((project) => {
         project.ambiguous = true;
-        project.format = "unknown";
       });
     }
 
@@ -33,4 +32,13 @@ export async function detectProjects(folders: readonly WorkspaceFolder[] | undef
     folders: workspaceFolders.map((folder) => folder.uri.fsPath),
     projects
   };
+}
+
+function isAmbiguousFormatCombination(projects: SpecProject[]): boolean {
+  if (projects.length <= 1) {
+    return false;
+  }
+
+  const formats = new Set(projects.map((project) => project.format));
+  return !(formats.size === 2 && formats.has("kiro") && formats.has("speckit"));
 }

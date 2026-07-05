@@ -21,7 +21,7 @@
 - [X] T001 Add `kiro` to the detected format configuration enum and defaults in package.json
 - [X] T002 Add Kiro command contributions for verify and sync actions in package.json
 - [X] T003 [P] Add Kiro fixture root with representative source specs and artifacts in test/fixtures/kiro-basic/
-- [X] T004 [P] Add synchronized Kiro fixture with matching SpecKit and OpenCode targets in test/fixtures/kiro-synced/
+- [X] T004 [P] Add synchronized Kiro fixture with matching SpecKit target in test/fixtures/kiro-synced/
 - [X] T005 [P] Add out-of-sync Kiro fixture with differing or missing target specs in test/fixtures/kiro-out-of-sync/
 - [X] T006 [P] Add missing-target Kiro fixture for destination creation scenarios in test/fixtures/kiro-missing-targets/
 
@@ -37,7 +37,7 @@
 - [X] T008 [P] Define synchronization check, action state, target mapping, and operation types in src/model/sync.ts
 - [X] T009 [P] Extend Feature typing to carry optional Kiro synchronization state in src/model/feature.ts
 - [X] T010 [P] Extend ArtifactKind or artifact metadata for Kiro source and synchronized target artifacts in src/model/artifact.ts
-- [X] T011 Implement deterministic Kiro-to-SpecKit/OpenCode target mapping in src/sync/artifactMapper.ts
+- [X] T011 Implement deterministic Kiro-to-SpecKit target mapping in src/sync/artifactMapper.ts
 - [X] T012 [P] Add unit tests for target mapping, conflicts, and path handling in test/unit/artifactMapper.test.ts
 - [X] T013 Implement normalized spec comparison helpers in src/sync/artifactComparer.ts
 - [X] T014 [P] Add unit tests for equal, different, missing, unreadable, and non-English path comparisons in test/unit/artifactComparer.test.ts
@@ -74,7 +74,7 @@
 
 ## Phase 4: User Story 2 - Check synchronization state (Priority: P2)
 
-**Goal**: Developers can explicitly verify whether Kiro artifacts match SpecKit and OpenCode copies, and the sync action appears only after verification.
+**Goal**: Developers can explicitly verify whether Kiro artifacts match SpecKit copies, and the sync action appears only after verification.
 
 **Independent Test**: Use Kiro fixtures with unknown, synchronized, out-of-sync, and missing-target states; verify that only the verification action appears before checking and that the sync state updates after verification.
 
@@ -102,7 +102,7 @@
 
 ## Phase 5: User Story 3 - Synchronize Kiro artifacts (Priority: P3)
 
-**Goal**: Developers can copy verified out-of-sync Kiro artifacts into SpecKit and OpenCode folder conventions with disabled running state and rotating arrow feedback.
+**Goal**: Developers can copy verified out-of-sync Kiro artifacts into the SpecKit folder convention with disabled running state and rotating arrow feedback.
 
 **Independent Test**: Run synchronization on an out-of-sync Kiro artifact set, confirm target folders and files are created or updated, confirm Kiro source artifacts are unchanged, and confirm overlapping sync runs are blocked.
 
