@@ -66,8 +66,7 @@ export async function detectKiroProject(rootPath: string, config: ExtensionConfi
 
 async function kiroArtifacts(featurePath: string) {
   const known = [
-    { name: "spec.md", kind: "spec" as const, label: "Kiro Spec" },
-    { name: "requirements.md", kind: "kiro-source" as const, label: "Kiro Requirements" },
+    { name: "requirements.md", kind: "spec" as const, label: "Kiro Requirements" },
     { name: "design.md", kind: "kiro-source" as const, label: "Kiro Design" },
     { name: "tasks.md", kind: "tasks" as const, label: "Kiro Tasks" }
   ];

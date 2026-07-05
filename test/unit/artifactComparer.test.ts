@@ -5,7 +5,7 @@ import { compareSpecFiles } from "../../src/sync/artifactComparer";
 
 test("compares normalized spec content", async () => {
   const root = path.resolve("test/fixtures/kiro-synced");
-  const source = path.join(root, ".kiro", "specs", "add-login", "spec.md");
+  const source = path.join(root, ".kiro", "specs", "add-login", "requirements.md");
   const target = path.join(root, "specs", "add-login", "spec.md");
   const result = await compareSpecFiles(source, target);
 
@@ -15,7 +15,7 @@ test("compares normalized spec content", async () => {
 
 test("reports different spec content", async () => {
   const root = path.resolve("test/fixtures/kiro-out-of-sync");
-  const source = path.join(root, ".kiro", "specs", "add-login", "spec.md");
+  const source = path.join(root, ".kiro", "specs", "add-login", "requirements.md");
   const target = path.join(root, "specs", "add-login", "spec.md");
   const result = await compareSpecFiles(source, target);
 
@@ -25,7 +25,7 @@ test("reports different spec content", async () => {
 
 test("reports missing target spec", async () => {
   const root = path.resolve("test/fixtures/kiro-missing-targets");
-  const source = path.join(root, ".kiro", "specs", "add-login", "spec.md");
+  const source = path.join(root, ".kiro", "specs", "add-login", "requirements.md");
   const target = path.join(root, "specs", "add-login", "spec.md");
   const result = await compareSpecFiles(source, target);
 

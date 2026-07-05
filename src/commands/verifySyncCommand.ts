@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import type { SyncCheckState } from "../model/sync";
 import { KiroSyncService } from "../sync/kiroSyncService";
 import type { FeatureTreeItem } from "../tree/treeItems";
 import type { WorkflowOutput } from "../output/workflowOutput";
@@ -18,15 +19,28 @@ export class VerifySyncCommand {
 
     try {
       const check = await this.syncService.verify(item.feature);
-      this.output.append(`Verified ${item.feature.name}: ${check.state}`);
-      for (const detail of [...check.differences, ...check.failures]) {
-        this.output.append(`- ${detail}`);
-      }
+      await vscode.window.showInformationMessage(verificationMessage(item.feature.name, check.state));
     } catch (error) {
       this.output.append(`Verification failed for ${item.feature.name}: ${error instanceof Error ? error.message : String(error)}`);
       await vscode.window.showErrorMessage("Kiro synchronization verification failed.");
     } finally {
       await this.refresh();
     }
+  }
+}
+
+function verificationMessage(featureName: string, state: SyncCheckState): string {
+  switch (state) {
+    case "synchronized":
+      return `${featureName} sincronizado`;
+    case "out-of-sync":
+    case "missing-target":
+      return `${featureName} precisa sincronizar`;
+    case "conflict":
+      return `${featureName} tem conflito de sincronizacao`;
+    case "failed":
+      return `Nao foi possivel verificar ${featureName}`;
+    default:
+      return `Verificacao de ${featureName} concluida`;
   }
 }

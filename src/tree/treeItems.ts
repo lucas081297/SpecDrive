@@ -8,6 +8,7 @@ import type { WorkflowCommand } from "../model/workflowCommand";
 
 export type SpecTreeItem =
   | EmptyTreeItem
+  | ProjectSectionTreeItem
   | ProjectTreeItem
   | FeatureTreeItem
   | GroupTreeItem
@@ -22,6 +23,19 @@ export class EmptyTreeItem extends vscode.TreeItem {
     super(message, vscode.TreeItemCollapsibleState.None);
     this.contextValue = "specdrive.empty";
     this.iconPath = new vscode.ThemeIcon("info");
+  }
+}
+
+export class ProjectSectionTreeItem extends vscode.TreeItem {
+  constructor(
+    public readonly labelText: string,
+    public readonly projects: SpecProject[],
+    icon: string
+  ) {
+    super(labelText, vscode.TreeItemCollapsibleState.Expanded);
+    this.description = `${projects.length}`;
+    this.contextValue = "specdrive.projectSection";
+    this.iconPath = new vscode.ThemeIcon(icon);
   }
 }
 
@@ -53,9 +67,9 @@ export class SyncActionTreeItem extends vscode.TreeItem {
     super(state.label, vscode.TreeItemCollapsibleState.None);
     this.state = state;
     this.contextValue = state.enabled ? "specdrive.kiro.sync" : "specdrive.kiro.sync.disabled";
-    this.description = state.message;
-    this.tooltip = state.message || state.label;
-    this.iconPath = new vscode.ThemeIcon(state.showRotatingArrow ? "sync~spin" : state.enabled ? "sync" : "pass");
+    this.description = feature.name;
+    this.tooltip = state.message || `${state.label}: ${feature.name}`;
+    this.iconPath = syncIconForState(state);
     if (state.enabled) {
       this.command = {
         command: "specdrive.syncArtifacts",
@@ -70,9 +84,9 @@ export class VerifySyncTreeItem extends vscode.TreeItem {
   constructor(public readonly feature: Feature) {
     super("Verificar sincronizacao", vscode.TreeItemCollapsibleState.None);
     this.contextValue = "specdrive.kiro.verify";
-    this.description = "Kiro";
-    this.tooltip = "Verificar sincronizacao dos artefatos Kiro";
-    this.iconPath = new vscode.ThemeIcon("refresh");
+    this.description = feature.name;
+    this.tooltip = `Verificar sincronizacao dos artefatos Kiro: ${feature.name}`;
+    this.iconPath = new vscode.ThemeIcon("refresh", new vscode.ThemeColor("charts.blue"));
     this.command = {
       command: "specdrive.verifySync",
       title: "Verificar sincronizacao",
@@ -127,6 +141,19 @@ export class CommandTreeItem extends vscode.TreeItem {
       arguments: [this]
     };
   }
+}
+
+function syncIconForState(state: SyncActionState): vscode.ThemeIcon {
+  if (state.showRotatingArrow) {
+    return new vscode.ThemeIcon("sync~spin", new vscode.ThemeColor("charts.blue"));
+  }
+  if (state.label === "Sincronizado") {
+    return new vscode.ThemeIcon("pass-filled", new vscode.ThemeColor("charts.green"));
+  }
+  if (state.enabled) {
+    return new vscode.ThemeIcon("sync", new vscode.ThemeColor("charts.orange"));
+  }
+  return new vscode.ThemeIcon("circle-slash", new vscode.ThemeColor("disabledForeground"));
 }
 
 function iconForStatus(state: string): string {

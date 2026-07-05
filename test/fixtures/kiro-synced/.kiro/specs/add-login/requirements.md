@@ -1,3 +1,3 @@
-# Requirements
+# Add Login
 
-- Email sign-in is supported.
+Users can sign in with an email address.

@@ -2,7 +2,7 @@ import * as path from "path";
 import { promises as fs } from "fs";
 import type { SyncTargetMapping } from "../model/sync";
 
-const artifactNames = ["spec.md", "requirements.md", "design.md", "tasks.md"];
+const artifactNames = ["requirements.md", "design.md", "tasks.md"];
 
 async function exists(filePath: string): Promise<boolean> {
   try {
@@ -19,7 +19,9 @@ export function targetSlug(sourceRoot: string): string {
 
 export async function mapKiroTargets(workspaceRoot: string, sourceRoot: string): Promise<SyncTargetMapping[]> {
   const slug = targetSlug(sourceRoot);
-  const sourceSpec = path.join(sourceRoot, "spec.md");
+  const sourceSpec = await exists(path.join(sourceRoot, "requirements.md"))
+    ? path.join(sourceRoot, "requirements.md")
+    : path.join(sourceRoot, "spec.md");
   const sourceArtifacts = [];
 
   for (const name of artifactNames) {
@@ -38,7 +40,7 @@ export async function mapKiroTargets(workspaceRoot: string, sourceRoot: string):
       targetSpec: path.join(workspaceRoot, "specs", slug, "spec.md"),
       artifactMappings: sourceArtifacts.map((artifact) => ({
         sourcePath: artifact.sourcePath,
-        targetPath: path.join(workspaceRoot, "specs", slug, artifact.name)
+        targetPath: path.join(workspaceRoot, "specs", slug, targetArtifactName(artifact.name))
       }))
     },
     {
@@ -49,10 +51,14 @@ export async function mapKiroTargets(workspaceRoot: string, sourceRoot: string):
       targetSpec: path.join(workspaceRoot, "opencode", "features", slug, "spec.md"),
       artifactMappings: sourceArtifacts.map((artifact) => ({
         sourcePath: artifact.sourcePath,
-        targetPath: path.join(workspaceRoot, "opencode", "features", slug, artifact.name)
+        targetPath: path.join(workspaceRoot, "opencode", "features", slug, targetArtifactName(artifact.name))
       }))
     }
   ];
+}
+
+function targetArtifactName(sourceName: string): string {
+  return sourceName === "requirements.md" ? "spec.md" : sourceName;
 }
 
 export function findTargetConflicts(mappings: SyncTargetMapping[]): string[] {

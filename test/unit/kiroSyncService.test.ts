@@ -49,12 +49,12 @@ test("copies missing targets without modifying Kiro source", async () => {
 
   const service = new KiroSyncService();
   const item = await feature(tempRoot);
-  const before = await fs.readFile(path.join(item.path, "spec.md"), "utf8");
+  const before = await fs.readFile(path.join(item.path, "requirements.md"), "utf8");
   const check = await service.verify(item);
   assert.equal(check.state, "missing-target");
 
   const operation = await service.synchronize(item);
-  const after = await fs.readFile(path.join(item.path, "spec.md"), "utf8");
+  const after = await fs.readFile(path.join(item.path, "requirements.md"), "utf8");
 
   assert.equal(operation.state, "succeeded");
   assert.equal(after, before);
